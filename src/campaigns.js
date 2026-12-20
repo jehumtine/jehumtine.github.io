@@ -9,7 +9,7 @@
 
 export const CAMPAIGNS = [
   { id: 'initium', n: 'I',     sub: 'Where it starts',     jp: '始まり',   en: 'Belief',             status: 'done',   len: 7.0 },
-  { id: 'argon',   n: 'II',    sub: 'Building the camp',   jp: '陣営',     en: 'Argon Intelligence', status: 'done',   len: 6.4 },
+  { id: 'work',    n: 'II',    sub: 'Building the camp',   jp: '陣営',     en: 'Work',               status: 'done',   len: 6.4 },
   { id: 'f1',      n: 'III',   sub: 'The race, replayed',  jp: '戦車競走', en: 'F1 Replay',          status: 'done',   len: 7.0 },
   { id: 'reading', n: 'IV',    sub: 'The library',         jp: '図書館',   en: 'Reading',            status: 'done',   len: 5.0, wide: true },
   { id: 'via',     n: 'V',     sub: 'The road out',        jp: '道',       en: 'Elsewhere',          status: 'done',   len: 4.4 },

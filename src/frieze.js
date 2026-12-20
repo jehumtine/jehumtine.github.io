@@ -71,8 +71,8 @@ export const SCENES = {
     }
   },
 
-  /* II — Argon. Building the camp: walls going up course by course. */
-  argon(p, x, L, r) {
+  /* II — Work. Building the camp: walls going up course by course. */
+  work(p, x, L, r) {
     for (let i = 0; i < 9; i++) tent(p, x + 0.3 + i * 0.27, g + 0.5, 0.8);
     // the wall, rising toward a gate
     wall(p, x + 0.35, g, 21, (u) => 1 + Math.round(5 * Math.sin(Math.min(1, u * 1.15) * Math.PI / 2)));
