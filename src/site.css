@@ -29,20 +29,28 @@ a{color:inherit}
 
 /* ---------------- intro ---------------- */
 .hero{left:1.6rem;top:4.6rem;max-width:30rem}
-.vol{font-family:var(--serif);font-weight:900;font-size:clamp(2.6rem,6vw,5.2rem);line-height:.9;letter-spacing:-.04em;color:var(--paper)}
-.vol small{display:block;font-size:.68rem;letter-spacing:.2em;margin-bottom:.4rem;font-family:var(--mono);font-weight:400}
-.hero h1{font-family:var(--rom);font-weight:700;font-size:1.2rem;letter-spacing:.35em;text-transform:uppercase;margin:1rem 0 0}
+/* the statement: the first thing on the sheet, and the way into plate 02 (src/ran.js) */
+.ran{position:relative;display:flex;align-items:center;width:max-content;height:3.5rem;padding-left:1.1rem;border:1.5px solid var(--paper);border-radius:4px;background:var(--blue);color:var(--paper);text-decoration:none;outline:0}
+.ran:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+.ran-l{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(1.45rem,2vw,1.9rem);line-height:1;letter-spacing:-.02em;white-space:nowrap;transform-origin:0 100%;transition:transform .16s cubic-bezier(.3,1.6,.6,1)}
+.ran:hover .ran-l,.ran:focus-visible .ran-l{transform:skewX(-7deg)}
+.ran i{align-self:flex-end;width:0;height:2.5rem;margin:0 7.5rem .5rem 0}   /* where he runs, and how tall he is */
+.ran canvas{position:absolute;pointer-events:none}
+.ran-go{display:flex;align-items:center;align-self:stretch;gap:.9rem;font-size:.72rem;letter-spacing:.14em;line-height:1;white-space:nowrap}
+.ran-go b{display:grid;place-items:center;align-self:stretch;width:3.4rem;background:var(--red);font-size:1.2rem;transition:width .16s cubic-bezier(.3,1.6,.6,1)}
+.ran:hover .ran-go b,.ran:focus-visible .ran-go b{width:4.4rem}
+html.anim .ran:not(.in) .ran-l{clip-path:inset(-20% 100% -20% 0);animation:shown 0s 4s forwards}
+html.anim .ran:not(.in) .ran-go{visibility:hidden;animation:shown 0s 4s forwards}
+html.anim .ran.in .ran-go{animation:cut .16s steps(2,end)}
+@keyframes shown{to{clip-path:none;visibility:visible}}
+.vol{color:var(--pale);margin-top:1.4rem}
+.hero h1{font-family:var(--rom);font-weight:700;font-size:clamp(3.4rem,6.6vw,7rem);line-height:1;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;margin:1.8rem 0 1.5rem -.04em}
 .pill{display:inline-block;background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:.55rem 1rem;border-radius:3px;margin-top:1.2rem;text-decoration:none}
-.roles{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;margin-top:1.2rem}
-.roles span,.roles a{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:inherit;text-decoration:none}
+.roles{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;margin-top:1.2rem}
+.roles span,.roles a{font-size:clamp(.76rem,1vw,.95rem);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:inherit;text-decoration:none}
 .roles a:not(.pill):hover{text-decoration:underline}
 .roles .pill{color:var(--ink)}
 .roles .pill{margin-top:0}
-.run{margin-top:1.3rem;width:min(24rem,100%)}
-.run .mono{font-size:.6rem;letter-spacing:.16em}
-.run .sm{display:flex;justify-content:space-between;margin-top:.45rem;color:var(--pale)}
-.track{position:relative;height:6px;margin-top:.55rem;background:rgba(246,244,238,.2);background-image:repeating-linear-gradient(90deg,transparent 0 calc(8.3333% - 1px),rgba(42,67,87,.95) calc(8.3333% - 1px) 8.3333%);border-radius:1px}
-.track i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--paper);transition:width 1.8s cubic-bezier(.2,.7,.2,1)}
 .hint{margin-top:2.4rem;color:var(--pale);animation:blink 1.6s steps(2,end) infinite}
 @keyframes blink{50%{opacity:.25}}
 .seal{font-family:var(--jp);font-weight:800;width:3.2rem;height:3.2rem;background:var(--red);color:var(--paper);font-size:1.8rem;display:grid;place-items:center;transform:rotate(6deg);border-radius:4px}
@@ -107,6 +115,52 @@ a{color:inherit}
 .c-jp{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,5vw,4.4rem);margin:0;line-height:1}
 .c-en{margin:1rem 0 0;color:var(--pale)}
 
+/* ---------------- plate 02: the year, run (src/run.js) ---------------- */
+#run{position:fixed;inset:12px;z-index:38;overflow:hidden;background:var(--blue);color:var(--paper);touch-action:none;outline:0;user-select:none;-webkit-user-select:none}
+#run[hidden]{display:none}
+#run canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#run.haul::after{content:"";position:absolute;right:0;top:0;bottom:0;width:12px;background:var(--paper)}
+#run.haul>:not(canvas){visibility:hidden}
+#run.off{transform:translateX(-101%);transition:transform .6s cubic-bezier(.6,0,.85,.35)}
+#run.inv{color:var(--ink)}
+#haul{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:39;pointer-events:none}
+html.run-open .bar nav,html.run-open .bar .menu{visibility:hidden}
+html.run-open .bar{pointer-events:none}
+html.run-inv .bar{color:var(--ink)}
+#run button{color:inherit;cursor:pointer}
+.r-hud{position:absolute;left:1.6rem;top:3.7rem;display:flex;gap:1.9rem}
+.r-hud small{display:block;font-size:.58rem;opacity:.7}
+.r-hud b{display:block;font-size:1.55rem;font-weight:800;letter-spacing:0;line-height:1.25;text-transform:none;font-variant-numeric:tabular-nums}
+.r-hud .r-day{min-width:3ch}.r-hud .r-date{min-width:6ch}
+.r-gauge{position:absolute;right:1.4rem;top:15%;bottom:22%;width:0;border-right:1px solid;opacity:.85}
+.r-gauge::before{content:"";position:absolute;right:0;top:0;bottom:0;width:6px;background:repeating-linear-gradient(0deg,currentColor 0 1px,transparent 1px 2.5%);opacity:.6}
+.r-gauge .marks span{position:absolute;right:14px;transform:translateY(50%);font-size:.55rem;letter-spacing:.12em;white-space:nowrap}
+.r-gauge .now{position:absolute;right:0;bottom:0}
+.r-gauge .now span{position:absolute;right:-12px;top:-5px;border:5px solid transparent;border-right:9px solid var(--red)}
+.r-foot{position:absolute;right:1.4rem;bottom:calc(clamp(66px,12.5%,120px) + 1rem);display:flex;align-items:center;gap:1.2rem;font-size:.62rem}
+.r-hint{background:var(--deep);padding:.6rem .85rem;border-radius:3px;animation:blink 1.6s steps(2,end) infinite}#run.inv .r-hint{visibility:hidden}.r-hint.off{display:none}
+#run .r-skip,#run .r-close{background:none;border:0;font-size:.68rem}
+#run .r-skip{border:1px solid;border-radius:3px;padding:.6rem .85rem;background:var(--deep);font-size:.62rem;letter-spacing:.14em}
+#run.inv .r-skip{background:var(--paper)}
+#run .r-close{position:absolute;right:1.3rem;top:0;padding:1rem 0}
+#run .r-skip:hover{background:var(--paper);color:var(--ink)}
+.r-end{position:absolute;left:3.2%;top:4.4rem;width:min(58rem,57%);visibility:hidden}
+#run.done .r-end{visibility:visible;animation:cut .16s steps(2,end)}
+#run.done .r-hud,#run.over .r-gauge,#run.over .r-foot{display:none}
+.r-end dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:1.2rem 3rem;margin:0}
+.r-end dt{font-size:.62rem;color:var(--pale)}
+.r-end dd{margin:0}
+.r-end dd b{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(1.8rem,3.1vw,3.5rem);line-height:1.12;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.r-end dd span{font-size:.78rem;color:var(--pale)}
+.r-end p{display:flex;align-items:center;gap:1.2rem;margin:1.5rem 0 0}
+.r-end p .mono{font-size:.58rem;color:var(--pale)}
+#run .r-again{border:0;color:var(--ink)}
+
+@media (max-height:520px){
+  .hero{top:3.4rem}.hero .vol,.hero .hint,.r-end dd span,.r-end p .mono{display:none}
+  .r-end{top:3rem;width:auto}.r-end dl{grid-template-columns:repeat(6,auto);gap:1.6rem}.r-end dd b{font-size:1.3rem}.r-end p{margin-top:.8rem}
+}
+
 /* ---------------- the title block, bottom right of the plate ---------------- */
 .tblock{position:absolute;right:4.4rem;bottom:1.6rem;display:grid;grid-template-columns:auto auto auto;border:1px solid var(--paper);background:var(--blue);font-size:.62rem;letter-spacing:.14em}
 .tblock>div{padding:.35rem .6rem;border-right:1px solid rgba(246,244,238,.5);border-bottom:1px solid rgba(246,244,238,.5)}
@@ -131,7 +185,7 @@ html.inapp .gin .out{display:inline-block;background:var(--paper);color:var(--in
 html.inapp .gin .out-hint{display:block;color:var(--pale)}
 .gin .seal{position:absolute;top:1.6rem;right:1.6rem;width:2.8rem;height:2.8rem;font-size:1.5rem}
 
-@media (prefers-reduced-motion:reduce){.pane.on,.hint{animation:none}}
+@media (prefers-reduced-motion:reduce){.pane.on,.hint,#run.done .r-end{animation:none}.ran-l{transition:none}}
 
 /* ================================================================
    Phones and portrait tablets (html.m): a fixed window on the drawing
@@ -155,7 +209,28 @@ html.m.menu-open .menu{z-index:61}
 html.m .hud{position:relative;inset:auto;z-index:10;pointer-events:auto;padding:8px 8px 30svh}
 html.m .pane{position:relative;visibility:visible;animation:none;inset:auto;width:auto;max-height:none;overflow:visible;margin:0 0 8px;border-radius:14px}
 html.m .hero{background:var(--blue);padding:4.2rem 1.3rem 1.6rem;max-width:none}
-html.m .hero .vol{font-size:clamp(3rem,17vw,5rem)}
+html.m .ran{width:auto;height:3.4rem;padding-left:.8rem}
+html.m .ran-l{font-size:clamp(.8rem,4.2vw,1.9rem)}
+html.m .ran i{flex:1;height:2rem;margin:0 0 .5rem;max-width:0}
+html.m .ran-go{margin-left:auto}html.m .ran-go span{display:none}html.m .ran-go b{width:2.7rem}
+html.m .hero h1{font-size:clamp(3.2rem,18.5vw,8rem);line-height:.95;white-space:normal}
+html.m #run{inset:0;z-index:48}
+html.m #haul{z-index:49}
+html.m .r-hud{left:1.1rem;top:calc(1rem + env(safe-area-inset-top));gap:1.2rem}
+html.m .r-hud b{font-size:1.2rem}
+html.m .r-gauge{display:none}
+html.m #run .r-close{right:1.1rem;top:env(safe-area-inset-top);font-size:.6rem;letter-spacing:.1em;padding:1.05rem 0}
+html.m .r-foot{right:1.1rem;left:1.1rem;gap:.6rem}
+html.m .r-foot>*,html.m #run .r-skip{font-size:.56rem;letter-spacing:.08em;white-space:nowrap;padding:.7rem .75rem}
+html.m .r-close span{display:none}
+html.m .r-foot>:last-child{margin-left:auto}
+html.m .r-end{left:1.1rem;right:1.1rem;top:calc(3.4rem + env(safe-area-inset-top));width:auto}
+html.m .r-end dl{grid-template-columns:1fr 1fr;gap:.6rem 1rem}
+html.m .r-end dd b{font-size:clamp(1.5rem,7.4vw,2.2rem)}
+html.m .r-end dd span{font-size:.7rem}
+html.m .r-end p{margin-top:1rem;gap:.9rem}
+html.m .r-end p .mono{max-width:12rem;line-height:1.5}
+html.m .r-again{white-space:nowrap}
 html.m .hint{margin-top:1.6rem}
 html.m .feat{display:flex;width:fit-content;margin:0 auto 8px;border-radius:4px}
 html.m .panel{background:var(--blue);border:0;padding:1.4rem 1.3rem 1.6rem}

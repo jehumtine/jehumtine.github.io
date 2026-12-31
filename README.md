@@ -16,6 +16,22 @@ read.
 - Crossing into a tier hard-cuts to an Evangelion-style title card.
 - The tower ends in a dashed spire and a star. Contact lives there.
 
+## Plate 02: the year, run
+
+Clicking "Ran 10k everyday in 2026" sends the runner off with the next sheet
+in tow. On it every run of the year is laid end to end as a mountain: x is the
+day, y the metres climbed so far. A plotter draws it just ahead of him, and he
+climbs it at the year's real cadence.
+
+- Real mountains stand at their real heights, and he passes them on the days
+  he did. Their dates are worked out from `rundata.js`.
+- Scrolling (or swiping, or the arrow keys) runs him faster, or back.
+- For the longest run, the best run, Kilimanjaro and Everest the sheet turns
+  to paper and time nearly stops (`CUTS` in `run.js`).
+- At the top the camera pulls back to the whole year. The six numbers are in
+  `index.html`; the finished mountain can be read run by run.
+- `#run` links straight to it. With reduced motion it opens on the numbers.
+
 ## Phones
 
 Phones and portrait tablets get a stacked layout (`html.m`): the sections
@@ -54,7 +70,10 @@ No build step and no external code; just a canvas.
 | `frieze.js` | `SCENES`: one detail drawing per project (no DOM) |
 | `campaigns.js` | tier data and status |
 | `main.js` | scroll → progress, panels, title cards, gauge, readout |
-| `streak.js` | the run-10k bar |
+| `ran.js` | the statement on the front page, and the way into plate 02 |
+| `run.js` | plate 02: the year, run |
+| `runner.js` | the runner: gait, headband |
+| `rundata.js` | the runs of 2026: day, climb, pace |
 
 ## Checks
 
@@ -64,4 +83,5 @@ node tools/frieze-check.mjs proof.svg  # plus a flat proof print
 ```
 
 `?still` on the URL disables title cards, easing and the plotter draw-in (for
-screenshots). `window.__site.go('f1')` jumps the climb to a tier.
+screenshots). `window.__site.go('f1')` jumps the climb to a tier, and
+`window.__site.run.debug.seek(140)` jumps the open year to a day.

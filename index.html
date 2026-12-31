@@ -11,6 +11,7 @@
 var d=document.documentElement,u=navigator.userAgent||'',q=location.search;
 var phone=/Android.*Mobile|iPhone|iPod|Windows Phone|BlackBerry|Opera Mini|IEMobile|webOS/i.test(u)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=500);
 if((GUARD&&phone)||q.indexOf('guard')>-1)d.classList.add('phone');
+if(q.indexOf('still')<0&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('anim');
 if(/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Line\//i.test(u))d.classList.add('inapp');
 if(q.indexOf('mobile')>-1||matchMedia('(max-width:760px), (orientation:portrait) and (max-width:1100px)').matches)d.classList.add('m');})();
 </script>
@@ -49,10 +50,14 @@ if(q.indexOf('mobile')>-1||matchMedia('(max-width:760px), (orientation:portrait)
 
 <div class="hud">
   <section class="pane hero" data-k="intro">
-    <div class="vol"><small class="mono">VOL.</small>MMXXVI</div>
+    <a class="ran" id="ran" href="#run">
+      <span class="ran-l">Ran 10k everyday in 2026</span><i></i>
+      <span class="ran-go mono"><span>See how</span><b>→</b></span>
+      <canvas aria-hidden="true"></canvas>
+    </a>
     <h1>Jehu Mtine</h1>
     <div class="roles mono"><a class="pill" href="https://hobbiton.co.zm" target="_blank" rel="noopener">Software Engineer @ Hobbiton ↗</a><a href="https://github.com/KittyCAD/modeling-app" target="_blank" rel="noopener">Open-source engineer @ Zoo Design ↗</a><span>Armchair industrial designer</span></div>
-    <div class="run"><div class="mono">running 10k everyday in 2026</div><div class="track"><i id="runfill"></i></div><div class="mono sm"><span id="runday">2026</span><span id="runpct"></span></div></div>
+    <div class="vol mono">Vol. MMXXVI</div>
     <p class="hint mono">Scroll · climb the tower</p>
   </section>
   <aside class="feat pane" data-k="intro" lang="ja"><div class="tag"><span>特</span><span>集</span></div><p class="big"><span>石</span><span>を</span><span>積</span><span>み</span><span class="pn">、</span><span>星</span><span>を</span><span>結</span><span>ぶ</span></p><p class="en" lang="en">Stone by stone. Star by star.</p></aside>
@@ -130,6 +135,26 @@ if(q.indexOf('mobile')>-1||matchMedia('(max-width:760px), (orientation:portrait)
   <div class="tblock mono" aria-hidden="true"><div class="tb-n"><small>Drawn by</small>JEHU MTINE</div><div><small>Plate</small>01 · 図面</div><div><small>Place</small>LUSAKA</div><div><small>Rev</small>2026</div><div class="tb-s"><small>Approved</small><span class="seal" lang="ja">星</span></div></div>
   <div class="readout mono" aria-hidden="true">TIER <b id="spira">0</b>/<span id="turns">8</span> · ELEV <b id="pes">000</b> · <span id="cname">THE BASE</span></div>
 </div>
+
+<!-- plate 02: the year, run (src/run.js) -->
+<section id="run" role="dialog" aria-modal="true" aria-label="How I ran 2026" tabindex="-1" hidden>
+  <canvas role="img" aria-label="The year drawn as a mountain, 9,119 metres high. A runner climbs it from January to December, passing Table Mountain, Mount Kenya, Kilimanjaro and, on Christmas Day, Everest."></canvas>
+  <div class="r-hud mono" aria-hidden="true"><div><small>Day</small><b class="r-day">001</b></div><div><small>Date</small><b class="r-date">1 Jan</b></div><div><small>Climbed, m</small><b class="r-up">0</b></div></div>
+  <div class="r-gauge mono" aria-hidden="true"><div class="marks"></div><div class="now"><span></span></div></div>
+  <div class="r-foot mono"><span class="r-hint">Scroll to run faster</span><button class="r-skip mono" type="button">Skip to the numbers →</button></div>
+  <div class="r-end">
+    <dl>
+      <div><dt class="mono">Days</dt><dd><b>365</b><span>January to December</span></dd></div>
+      <div><dt class="mono">Climbed</dt><dd><b>9,119 m</b><span>Everest is 8,849 m</span></dd></div>
+      <div><dt class="mono">On my feet</dt><dd><b>194 h</b><span>eight days, nonstop</span></dd></div>
+      <div><dt class="mono">Steps</dt><dd><b>1.9 million</b><span>at 177 a minute</span></dd></div>
+      <div><dt class="mono">Longest</dt><dd><b>19.56 km</b><span>21 February</span></dd></div>
+      <div><dt class="mono">Best run</dt><dd><b>3:45 /km</b><span>for 18.3 km, 25 May</span></dd></div>
+    </dl>
+    <p><button class="go r-again" type="button">Run it again</button><span class="mono">Slide along the mountain to read each run</span></p>
+  </div>
+  <button class="r-close mono" type="button" aria-label="Back to the tower"><span>Back to the </span>tower ✕</button>
+</section>
 
 <div class="card" aria-hidden="true"><div class="cin">
   <p class="c-ep mono"></p>

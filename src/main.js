@@ -9,7 +9,8 @@
 
 import { createPlate, drawScene } from './plate.js';
 import { CAMPAIGNS, SUMMIT, KANJI_NUM } from './campaigns.js';
-import { initStreak } from './streak.js';
+import { initRan } from './ran.js';
+import { createRun } from './run.js';
 
 const field = document.getElementById('field');
 const canvas = document.getElementById('gl');
@@ -156,16 +157,24 @@ const card = document.querySelector('.card');
 const setText = (sel, t) => { card.querySelector(sel).textContent = t; };
 let active = null, lastCard = -1e9, cardTimer = 0;
 
-function showCard(c) {
-  const idx = ALL.indexOf(c) + 1;
-  setText('.c-ep', 'Tier ' + c.n + (c.status === 'intent' ? ' — in progress' : ''));
-  setText('.c-kan', '第' + KANJI_NUM[idx] + '層' + (c.status === 'intent' ? ' · 未完' : ''));
-  card.querySelector('.c-la').innerHTML = c.en.toUpperCase().replace(' ', '<br>');
-  setText('.c-jp', c.jp);
-  setText('.c-en', c.sub);
+function flash({ ep, kan, la, jp, en }) {
+  setText('.c-ep', ep);
+  setText('.c-kan', kan);
+  card.querySelector('.c-la').innerHTML = la;
+  setText('.c-jp', jp);
+  setText('.c-en', en);
   card.classList.remove('on'); void card.offsetWidth; card.classList.add('on');
   clearTimeout(cardTimer);
   cardTimer = setTimeout(() => card.classList.remove('on'), 1050);
+}
+
+function showCard(c) {
+  const wip = c.status === 'intent';
+  flash({
+    ep: 'Tier ' + c.n + (wip ? ' — in progress' : ''),
+    kan: '第' + KANJI_NUM[ALL.indexOf(c) + 1] + '層' + (wip ? ' · 未完' : ''),
+    la: c.en.toUpperCase().replace(' ', '<br>'), jp: c.jp, en: c.sub,
+  });
 }
 
 function setActive(id, now) {
@@ -193,12 +202,21 @@ function readout(now) {
   nowEl.style.bottom = (prog * 100).toFixed(2) + '%';
 }
 
+/* ---------------- plate 02: the statement on the front page opens the year ---------------- */
+const run = createRun({
+  still: noCards,
+  card: () => flash({ ep: 'Plate 02', kan: '第二図 · 走', la: '365<br>× 10K', jp: '一年を走る', en: 'How I ran 2026' }),
+  onClose: () => ran.back(),
+});
+const ran = initRan({ still: noCards, onGo: run.open });
+
 /* ---------------- the loop ---------------- */
 let last = 0;
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, (now - last) / 1000 || 0);
   last = now;
+  if (run.covers()) return;   // plate 02 is lying on top
   prog += (target - prog) * (reduced || still ? 1 : 1 - Math.exp(-dt * 3.2)); // soft follow
   if (Math.abs(target - prog) < 1e-5) prog = target;
 
@@ -216,9 +234,10 @@ function frame(now) {
   readout(now);
 }
 
-initStreak();
 scrollTo(0, 0);
 readScroll();
 requestAnimationFrame(frame);
 
-window.__site = { plate, go, get progress() { return prog; } };
+if (location.hash === '#run') run.open();
+
+window.__site = { plate, run, go, get progress() { return prog; } };
